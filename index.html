@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Formulario Simple con Node.js y MySQL</title>
+</head>
+<body>
+
+  <h1>Registro de Solicitud</h1>
+
+  <form id="formulario">
+    <label for="nombre">Nombre:</label><br>
+    <input type="text" id="nombre" name="nombre"><br><br>
+
+    <label for="correo">Correo:</label><br>
+    <input type="email" id="correo" name="correo"><br><br>
+
+    <label for="mensaje">Mensaje:</label><br>
+    <textarea id="mensaje" name="mensaje"></textarea><br><br>
+
+    <button type="submit">Guardar</button>
+  </form>
+
+  <h2>Solicitudes registradas</h2>
+
+  <table border="1">
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Correo</th>
+        <th>Mensaje</th>
+      </tr>
+    </thead>
+    <tbody id="tablaDatos"></tbody>
+  </table>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Formulario de Contacto</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Registrar Solicitud</h1>
+  <form id="formContacto">
+    <input type="text" name="nombre" placeholder="Nombre" required>
+    <input type="email" name="correo" placeholder="Correo" required>
+    <textarea name="mensaje" placeholder="Mensaje" required></textarea>
+    <button type="submit">Enviar</button>
+  </form>
+
+  <script>
+    document.getElementById("formContacto").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const datos = {
+        nombre: e.target.nombre.value,
+        correo: e.target.correo.value,
+        mensaje: e.target.mensaje.value
+      };
+      try {
+        const res = await fetch("http://localhost:3000/solicitudes", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(datos)
+        });
+        const resultado = await res.json();
+        alert("✅ " + resultado.mensaje);
+      } catch (err) {
+        alert("❌ Error al enviar la solicitud");
+      }
+    });
+  </script>
+</body>
+</html>
